@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ohsnap.web.id/sitemap.xml
+Sitemap: https://ohsnap.id/sitemap.xml
