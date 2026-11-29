@@ -28,6 +28,10 @@
     <script>
         (function() {
             try {
+                if (localStorage.getItem('siteLang') === 'en') {
+                    document.documentElement.lang = 'en';
+                    document.documentElement.classList.add('lang-en-init');
+                }
                 const saved = JSON.parse(localStorage.getItem('ohsnap_cms_data'));
                 if (saved) {
                     const r = document.documentElement.style;
@@ -48,6 +52,7 @@
     <style>
         @view-transition { navigation: auto; }
         html { scrollbar-gutter: stable; }
+        html.lang-en-init [data-en], html.lang-en-init .lang-switcher { visibility: hidden; }
         :root { --primary: #ff1493; --secondary: #2b4c7e; --bg-main: #fff0f5; --footer-bg: #18171d; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
         body { background: var(--bg-main); color: var(--secondary); line-height: 1.6; overflow-x: hidden; }
@@ -321,6 +326,7 @@
         </div>
     </footer>
 
+    <script>(function(){try{if(localStorage.getItem('siteLang')==='en'){var e=document.getElementById('btnEN'),i=document.getElementById('btnID');if(e)e.classList.add('active');if(i)i.classList.remove('active');document.querySelectorAll('[data-en]').forEach(function(el){var t=el.getAttribute('data-en');if(t!==null)el.innerHTML=t;});}}catch(x){}document.documentElement.classList.remove('lang-en-init');})();</script>
     <script src="cms-cloud.js"></script>
     <script src="shared.js"></script>
     <script>
@@ -437,6 +443,7 @@
         });
         window.addEventListener('storage', () => { syncLatestCMS(); });
         window.addEventListener('focus', () => { syncLatestCMS(); });
+        window.addEventListener('pageshow', (e) => { if (e.persisted) { try { const l = localStorage.getItem('siteLang') || 'id'; if (l !== currentLang) setLanguage(l); } catch (err) {} } });
         syncLatestCMS();
     </script>
 </body>
