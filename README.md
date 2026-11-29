@@ -1,9 +1,16 @@
 # 📸 OH SNAP! Photobox — Website Utama
 
+<<<<<<< HEAD
 Website resmi **OH SNAP! Photobox** ([ohsnap.id](https://ohsnap.id)): menampilkan layanan, koleksi frame, lokasi cabang, cerita brand, kontak, dan formulir permintaan *Resend Softcopy* (kirim ulang file foto digital).
 
 - **Alamat:** `https://ohsnap.id`
 - **Repo pasangan:** dashboard pengelola konten ada di repo terpisah, **ohsnap-admin** (`admin.ohsnap.id`).
+=======
+Website resmi **OH SNAP! Photobox** ([ohsnap.web.id](https://ohsnap.web.id)): menampilkan layanan, koleksi frame, lokasi cabang, cerita brand, kontak, dan formulir permintaan *Resend Softcopy* (kirim ulang file foto digital).
+
+- **Alamat:** `https://ohsnap.web.id`
+- **Repo pasangan:** dashboard pengelola konten ada di repo terpisah, **ohsnap-admin** (`admin.ohsnap.web.id`).
+>>>>>>> ac1611c4cfdb9ad870471457f5cce54d48ea3fa9
 - **Teknologi:** HTML + CSS + JavaScript murni (tanpa framework/build), di-hosting di Vercel. Konten dari Supabase; permintaan Resend Softcopy dikirim ke Google Apps Script (Google Spreadsheet + Google Drive); anti-bot dengan Cloudflare Turnstile.
 
 ---
@@ -98,7 +105,11 @@ Pengunjung ──► halaman website (HTML statis di Vercel)
 | Lokasi | Isi | Catatan |
 |---|---|---|
 | `cms-cloud.js` | Alamat proyek Supabase, kunci publik Supabase, alamat Web App Apps Script | Aman dipublikasikan; harus sama di kedua repo |
+<<<<<<< HEAD
 | `resend.html` | *Site key* Cloudflare Turnstile | Widget harus mencantumkan hostname `ohsnap.id` |
+=======
+| `resend.html` | *Site key* Cloudflare Turnstile | Widget harus mencantumkan hostname `ohsnap.web.id` |
+>>>>>>> ac1611c4cfdb9ad870471457f5cce54d48ea3fa9
 | Google Apps Script | Pengaturan rahasia di *Script Properties* proyek Apps Script | Tidak ada di repo ini |
 
 Cara mencoba di komputer: cukup buka folder dengan server statis (mis. ekstensi *Live Server* di VS Code). Formulir Resend dan Turnstile baru berfungsi penuh di domain yang terdaftar.
