@@ -269,14 +269,15 @@
         }
         .video-pause-link-btn {
             position: absolute; top: 10px; right: 10px; left: auto; transform: none;
-            background: rgba(255, 20, 147, 0.92); color: #ffffff; padding: 7px 14px;
-            border-radius: 50px; font-weight: 800; font-size: 0.72rem; text-decoration: none;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); border: 2px solid #ffffff;
-            z-index: 5; display: flex; align-items: center; gap: 6px; white-space: nowrap;
-            transition: opacity 0.25s ease, transform 0.2s ease;
+            background: rgba(24, 23, 29, 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            color: #ffffff; padding: 6px 13px;
+            border-radius: 50px; font-weight: 600; font-size: 0.66rem; letter-spacing: 0.3px; text-decoration: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.35);
+            z-index: 5; display: flex; align-items: center; gap: 5px; white-space: nowrap;
+            transition: opacity 0.25s ease, transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
         }
         .video-pause-link-btn:hover {
-            background: #e00d7f; transform: scale(1.05);
+            background: rgba(255, 20, 147, 0.85); border-color: rgba(255, 255, 255, 0.6); transform: scale(1.05);
         }
         .video-card-wrap.is-playing .video-pause-link-btn {
             opacity: 0; pointer-events: none;
@@ -712,7 +713,7 @@
                     let rawUrl = (v && v.url) ? String(v.url).trim() : '';
                     let rawTargetLink = (v && v.linkUrl) ? String(v.linkUrl).trim() : '';
                     const safeTargetLink = OhSnapCloud.safeUrl(rawTargetLink, '');
-                    const linkBtnText = currentLang === 'en' ? '🔗 Visit Video Link →' : '🔗 Buka Link Video →';
+                    const linkBtnText = currentLang === 'en' ? 'Watch Video ↗' : 'Lihat Video ↗';
                     const pauseOverlayHtml = safeTargetLink
                         ? `<a href="${escHtml(safeTargetLink)}" target="_blank" rel="noopener noreferrer" class="video-pause-link-btn">${linkBtnText}</a>`
                         : '';
@@ -751,7 +752,7 @@
                 attachAutoPauseListeners();
 
             } else {
-                const btnText = currentLang === 'en' ? '🔗 Visit Video Link →' : '🔗 Buka Link Video →';
+                const btnText = currentLang === 'en' ? 'Watch Video ↗' : 'Lihat Video ↗';
                 document.querySelectorAll('#videoGrid .video-pause-link-btn').forEach(a => { a.textContent = btnText; });
             }
 
