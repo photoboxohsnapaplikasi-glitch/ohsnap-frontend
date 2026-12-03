@@ -268,15 +268,15 @@
             position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 24px; overflow: hidden;
         }
         .video-pause-link-btn {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            background: rgba(255, 20, 147, 0.92); color: #ffffff; padding: 11px 22px;
-            border-radius: 50px; font-weight: 800; font-size: 0.88rem; text-decoration: none;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); border: 2px solid #ffffff;
-            z-index: 5; display: flex; align-items: center; gap: 8px; white-space: nowrap;
+            position: absolute; top: 10px; right: 10px; left: auto; transform: none;
+            background: rgba(255, 20, 147, 0.92); color: #ffffff; padding: 7px 14px;
+            border-radius: 50px; font-weight: 800; font-size: 0.72rem; text-decoration: none;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); border: 2px solid #ffffff;
+            z-index: 5; display: flex; align-items: center; gap: 6px; white-space: nowrap;
             transition: opacity 0.25s ease, transform 0.2s ease;
         }
         .video-pause-link-btn:hover {
-            background: #e00d7f; transform: translate(-50%, -52%) scale(1.04);
+            background: #e00d7f; transform: scale(1.05);
         }
         .video-card-wrap.is-playing .video-pause-link-btn {
             opacity: 0; pointer-events: none;
