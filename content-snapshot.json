@@ -203,7 +203,7 @@
   },
   "studios": [
     {
-      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1795770357382-1oyl9zw7.webp",
+      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1796273535895-tyxg44nk.webp",
       "_uid": "9b8d8d49-5f45-45aa-87ef-bda40158d02c",
       "desc": "Foto seru di dalam gerbong kereta klasik serba pink yang unik.",
       "title": "Pink Train",
@@ -211,7 +211,7 @@
       "titleEn": "Booth Train Thematic"
     },
     {
-      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1795770374454-dkemyzh4.webp",
+      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1796273547629-l9ynd25l.webp",
       "_uid": "32b130ba-7be8-411b-a978-524ef2ea9369",
       "desc": "Gaya retro yang manis dengan latar lobi hotel klasik serba pink.",
       "title": "Pink Vintage Hotel",
@@ -219,7 +219,7 @@
       "titleEn": "Pink Vintage Hotel"
     },
     {
-      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1795770399540-831yzl80.webp",
+      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1796273557498-zwfcks6l.webp",
       "_uid": "a4303d88-6301-464e-b9ac-4b15773102eb",
       "desc": "Foto gemas dan seru dengan konsep berada di dalam mesin capit raksasa.",
       "title": "Claw Machine",
@@ -227,7 +227,7 @@
       "titleEn": "Claw Machine"
     },
     {
-      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1795770410465-mhh1pm4r.webp",
+      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1796273567125-qbibosot.webp",
       "_uid": "b9b81339-031d-49f4-817d-ce041c1c5a92",
       "desc": "Latar tirai pink lembut yang simpel dan manis untuk hasil foto minimalis.",
       "title": "Pink Curtain",
@@ -235,7 +235,7 @@
       "titleEn": "Pink Curtain"
     },
     {
-      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1795770429299-o880aqtz.webp",
+      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1796273578480-pymoe00d.webp",
       "_uid": "5f4677b7-b938-401d-b844-816006266bf7",
       "desc": "Latar tirai merah marun yang elegan untuk hasil foto klasik dan berkelas.",
       "title": "Maroon Curtain",
@@ -243,7 +243,7 @@
       "titleEn": "Maroon Curtain"
     },
     {
-      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1795770503900-rl7hbrsy.webp",
+      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1796273588121-xfvfnfi5.webp",
       "_uid": "8a5e118a-27e9-4f75-a81d-826e90a92a9b",
       "desc": "Bikin hasil foto makin ceria dengan latar tirai motif polkadot bergaya retro.",
       "title": "Polka dot Curtain",
@@ -253,28 +253,31 @@
   ],
   "services": [
     {
-      "img": "",
+      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1796105167307-6uiym7yl.webp",
       "_uid": "41421862-cd89-4b97-beb3-79602d1b8099",
+      "price": "Rp 15.000",
+      "descEn": "2 Photo Strips + Digital Softcopy File",
+      "descId": "File Softcopy Digital + Bebas Pilih Frame",
+      "titleEn": "Softfile Only",
+      "titleId": "Softfile"
+    },
+    {
+      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1796105173535-mr1x4ru2.webp",
+      "_uid": "6d587511-fd8b-4b31-8be7-9656593d2f10",
       "price": "Rp 35.000",
       "descEn": "2 Photo Strips + Digital Softcopy File + Choice of Frame",
       "descId": "2 Strip Cetakan Foto + File Softcopy Digital + Bebas Pilih Frame",
-      "titleId": "Photobox Basic Strip"
+      "titleEn": "Stip Frame",
+      "titleId": "Cetakan Photostrip"
     },
     {
-      "img": "",
-      "_uid": "6d587511-fd8b-4b31-8be7-9656593d2f10",
+      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1796105178020-4qe2kdmi.webp",
+      "_uid": "f75591b4-063d-403c-b050-e08a60f04278",
       "price": "Rp 50.000",
       "descEn": "Fits up to 6-8 people + A3 print + Softcopy",
       "descId": "Muat hingga 6-8 orang + Cetakan A3 + Softcopy",
-      "titleId": "Cetakan A3 Jumbo"
-    },
-    {
-      "img": "",
-      "_uid": "f75591b4-063d-403c-b050-e08a60f04278",
-      "price": "Rp -",
-      "descEn": "Choose from a variety of angles",
-      "descId": "Bebas pilih berbagai angle",
-      "titleId": "Low/High Angle"
+      "titleEn": "Jumbo Frame",
+      "titleId": "Cetakan Jumbo"
     }
   ],
   "locations": [
@@ -300,7 +303,7 @@
       "name": "Laksana Baru (Depan Eskalator Bioskop)",
       "floor": "Lantai 3",
       "hours": "09.00 - 20.00",
-      "mapUrl": "https://maps.google.com/?q=OH+SNAP+Photobox+Laksana+Baru+Pekalongan"
+      "mapUrl": "https://maps.app.goo.gl/txBQqHrCer55ztGD8"
     },
     {
       "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1793696014770-hfqw7m.jpg",
@@ -319,5 +322,5 @@
       "mapUrl": "https://maps.google.com/?q=OH+SNAP+Photobox+Yogya+Pemalang"
     }
   ],
-  "lastUpdated": 1795951156925
+  "lastUpdated": 1796280721362
 }
