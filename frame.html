@@ -194,6 +194,17 @@
         @media screen and (max-width: 1024px) {
             .slide-item-frame { flex: 0 0 calc(33.333% - 14px); }
         }
+        /* Menu lebih panjang (Long Distance Photobox): tampilkan menu hamburger pada lebar 769-1180px agar tidak berantakan */
+        @media screen and (min-width: 769px) and (max-width: 1180px) {
+            .menu-toggle { display: flex; }
+            .nav-container { position: fixed; top: 0; left: -100%; width: 260px; height: 100vh; background: #fff; flex-direction: column; align-items: flex-start; padding: 90px 25px; transition: 0.3s; z-index: 999; box-shadow: 10px 0 30px rgba(0,0,0,0.1); }
+            .nav-container.active { left: 0; }
+            .nav-menu { flex-direction: column; width: 100%; }
+            .nav-menu a { color: var(--secondary); padding: 14px 0; border-bottom: 1px solid #f3f4f6; width: 100%; }
+            .lang-switcher { width: 100%; justify-content: center; background: #fdf2f8; border: 1px solid #fbcfe8; padding: 6px; }
+            .lang-btn { color: var(--secondary); width: 50%; text-align: center; }
+            .lang-btn.active { background: var(--primary); color: #ffffff; }
+        }
         @media screen and (max-width: 768px) {
             .menu-toggle { display: flex; }
             .nav-container { position: fixed; top: 0; left: -100%; width: 260px; height: 100vh; background: #fff; flex-direction: column; align-items: flex-start; padding: 90px 25px; transition: 0.3s; z-index: 999; box-shadow: 10px 0 30px rgba(0,0,0,0.1); }
@@ -231,6 +242,7 @@
                 <a href="layanan" data-en="Services" data-id="Layanan">Layanan</a>
                 <a href="frame" class="active" data-en="Frame" data-id="Frame">Frame</a>
                 <a href="lokasi" data-en="Locations" data-id="Lokasi">Lokasi</a>
+                <a href="long-distance-photobox" data-en="Long Distance Photobox" data-id="Long Distance Photobox">Long Distance Photobox</a>
                 <a href="resend" data-en="Resend Softcopy" data-id="Resend Softcopy">Resend Softcopy</a>
                 <a href="kontak" data-en="Contact" data-id="Kontak">Kontak</a>
             </nav>

@@ -84,25 +84,79 @@
         .menu-toggle { display: none; flex-direction: column; justify-content: space-between; width: 28px; height: 21px; background: transparent; border: none; cursor: pointer; z-index: 1001; }
         .menu-toggle span { display: block; width: 100%; height: 3px; background-color: #fff; border-radius: 2px; }
 
-        /* HERO BANNER UTAMA */
-        .hero-banner-section {
-            position: relative; width: 100%; max-width: 1920px; margin: 0 auto; height: 480px;
-            background-color: #18171d;
-            background-image: var(--hero-bg-img, none);
-            background-size: cover; background-position: center;
-            display: flex; align-items: center; justify-content: center;
-            text-align: center; color: #fff; padding: 0 20px;
+        /* HERO BERANDA: Photobox online (Long Distance Photobox) */
+        .ldr-hero {
+            background-color: #fff7fb;
+            background-image:
+                linear-gradient(rgba(43, 76, 126, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(43, 76, 126, 0.07) 1px, transparent 1px);
+            background-size: 28px 28px;
         }
-        .hero-banner-section::after {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.45); z-index: 1;
+        .ldr-hero-inner {
+            max-width: 1250px; margin: 0 auto; padding: 70px min(5%, 96px) 80px;
+            display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center;
         }
-        .hero-banner-content { position: relative; z-index: 2; max-width: 900px; }
-        .hero-banner-content h1 { font-size: 3.2rem; font-weight: 800; letter-spacing: 1px; line-height: 1.2; margin-bottom: 15px; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }
-        .hero-banner-content h1 span { color: #ff69b4; }
-        .hero-banner-content p { font-size: 1.15rem; margin-bottom: 25px; opacity: 0.95; }
-        .btn-hero-action { display: inline-block; background: transparent; color: #fff; border: 2px solid #fff; padding: 12px 30px; border-radius: 50px; font-weight: 700; text-decoration: none; transition: 0.3s; }
-        .btn-hero-action:hover { background: #fff; color: var(--secondary); }
+        .ldr-pill {
+            display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--secondary);
+            border: 2px solid #18171d; border-radius: 50px; padding: 6px 16px; font-size: 0.85rem; font-weight: 700;
+            box-shadow: 3px 3px 0 #18171d; margin-bottom: 22px;
+        }
+        .ldr-pill::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+        .ldr-hero h1 {
+            font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.08; font-weight: 800;
+            color: var(--secondary); letter-spacing: -0.5px; margin-bottom: 20px;
+        }
+        .ldr-hero h1 .ldr-accent { display: block; color: var(--primary); text-shadow: 3px 3px 0 #18171d; }
+        .ldr-lead { font-size: 1.05rem; color: #4b5563; line-height: 1.7; max-width: 520px; margin-bottom: 28px; }
+        .ldr-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none;
+            border: 3px solid #18171d; border-radius: 16px; padding: 14px 30px; font-size: 1.05rem; font-weight: 800;
+            box-shadow: 5px 5px 0 #18171d; transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .ldr-btn:hover, .ldr-btn:focus-visible { transform: translate(2px, 2px); box-shadow: 3px 3px 0 #18171d; }
+        .ldr-btn-primary { background: var(--primary); color: #fff; }
+        .ldr-btn-secondary { background: #fff; color: var(--secondary); }
+        .ldr-perks { list-style: none; display: flex; flex-wrap: wrap; margin-top: 34px; padding: 0; }
+        .ldr-perks li { padding: 0 20px; border-left: 2px solid #18171d; font-size: 0.9rem; font-weight: 700; color: var(--secondary); line-height: 1.3; }
+        .ldr-perks li:first-child { padding-left: 0; border-left: none; }
+        .ldr-perks li::before { content: '\2713'; color: var(--primary); margin-right: 6px; font-weight: 800; }
+        .ldr-visual { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+        .ldr-card {
+            position: relative; width: 100%; max-width: 470px; background: #fff; border: 3px solid #18171d;
+            border-radius: 22px; box-shadow: 10px 10px 0 var(--secondary); padding: 46px 18px 50px;
+        }
+        .ldr-card-tag {
+            position: absolute; top: -18px; right: 22px; background: #fff; color: #18171d; border: 3px solid #18171d;
+            border-radius: 10px; padding: 6px 14px; font-size: 0.9rem; font-weight: 800; box-shadow: 3px 3px 0 #18171d;
+        }
+        .ldr-card-badge {
+            position: absolute; left: 18px; bottom: 16px; background: var(--primary); color: #fff; border: 3px solid #18171d;
+            border-radius: 10px; padding: 5px 16px; font-size: 0.95rem; font-weight: 800; box-shadow: 3px 3px 0 #18171d;
+        }
+        .ldr-strips { display: flex; align-items: center; justify-content: center; }
+        .ldr-strip {
+            width: 27%; background: #fffdf8; padding: 6px; border-radius: 6px; display: grid; gap: 5px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14); margin: 0 -14px;
+        }
+        .ldr-strip-left { transform: rotate(-6deg); }
+        .ldr-strip-right { transform: rotate(6deg); }
+        .ldr-polaroid {
+            position: relative; z-index: 2; width: 46%; background: #fffdf8; padding: 10px 10px 8px; border-radius: 8px;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.2); transform: rotate(1.5deg);
+        }
+        .ldr-polaroid small { display: block; margin-top: 10px; font-size: 0.5rem; text-align: center; color: #6b7280; letter-spacing: 0.3px; }
+        .ldr-slot, .ldr-photo { display: block; position: relative; overflow: hidden; background: var(--c, #cfd6e6); }
+        .ldr-slot { aspect-ratio: 4 / 3; }
+        .ldr-photo { aspect-ratio: 1 / 1.02; --c: #cfd6e6; }
+        .ldr-slot::before, .ldr-photo::before {
+            content: ''; position: absolute; left: 50%; top: 24%; width: 32%; aspect-ratio: 1; border-radius: 50%;
+            background: rgba(0, 0, 0, 0.16); transform: translateX(-50%);
+        }
+        .ldr-slot::after, .ldr-photo::after {
+            content: ''; position: absolute; left: 50%; bottom: -10%; width: 66%; height: 48%;
+            border-radius: 50% 50% 0 0; background: rgba(0, 0, 0, 0.16); transform: translateX(-50%);
+        }
+        .ldr-c1 { --c: #cfd6e6; } .ldr-c2 { --c: #d9d2e6; } .ldr-c3 { --c: #cfe7df; } .ldr-c4 { --c: #e6dccb; }
 
         /* ABOUT / STORY SEJAJAR */
         .about-section { max-width: 1250px; margin: 60px auto; padding: 0 5%; }
@@ -243,6 +297,17 @@
             .slide-item-promo { flex: 0 0 calc((100% - 16px) / 2); }
             .slide-item-video { flex: 0 0 calc((100% - 32px) / 3); }
         }
+        /* Menu lebih panjang (Long Distance Photobox): tampilkan menu hamburger pada lebar 769-1180px agar tidak berantakan */
+        @media screen and (min-width: 769px) and (max-width: 1180px) {
+            .menu-toggle { display: flex; }
+            .nav-container { position: fixed; top: 0; left: -100%; width: 260px; height: 100vh; background: #fff; flex-direction: column; align-items: flex-start; padding: 90px 25px; transition: 0.3s; z-index: 999; box-shadow: 10px 0 30px rgba(0,0,0,0.1); }
+            .nav-container.active { left: 0; }
+            .nav-menu { flex-direction: column; width: 100%; }
+            .nav-menu a { color: var(--secondary); padding: 14px 0; border-bottom: 1px solid #f3f4f6; width: 100%; }
+            .lang-switcher { width: 100%; justify-content: center; background: #fdf2f8; border: 1px solid #fbcfe8; padding: 6px; }
+            .lang-btn { color: var(--secondary); width: 50%; text-align: center; }
+            .lang-btn.active { background: var(--primary); color: #ffffff; }
+        }
         @media screen and (max-width: 768px) {
             .menu-toggle { display: flex; }
             .nav-container { position: fixed; top: 0; left: -100%; width: 260px; height: 100vh; background: #fff; flex-direction: column; align-items: flex-start; padding: 90px 25px; transition: 0.3s; z-index: 999; box-shadow: 10px 0 30px rgba(0,0,0,0.1); }
@@ -252,8 +317,11 @@
             .lang-switcher { width: 100%; justify-content: center; background: #fdf2f8; border: 1px solid #fbcfe8; padding: 6px; }
             .lang-btn { color: var(--secondary); width: 50%; text-align: center; }
             .lang-btn.active { background: var(--primary); color: #ffffff; }
-            .hero-banner-section { height: 350px; }
-            .hero-banner-content h1 { font-size: 2.1rem; }
+            .ldr-hero-inner { grid-template-columns: 1fr; gap: 44px; padding: 44px 5% 56px; text-align: center; }
+            .ldr-lead { margin-left: auto; margin-right: auto; }
+            .ldr-perks { flex-direction: column; align-items: center; gap: 8px; }
+            .ldr-perks li { padding: 0; border-left: none; }
+            .ldr-btn { width: 100%; max-width: 340px; }
             .about-grid-container { grid-template-columns: 1fr; }
             .slide-item-studio, .slide-item-promo, .slide-item-video { flex: 0 0 82%; }
             .slider-btn { width: 35px; height: 35px; font-size: 1.1rem; }
@@ -301,6 +369,7 @@
                 <a href="layanan" data-en="Services" data-id="Layanan">Layanan</a>
                 <a href="frame" data-en="Frame" data-id="Frame">Frame</a>
                 <a href="lokasi" data-en="Locations" data-id="Lokasi">Lokasi</a>
+                <a href="long-distance-photobox" data-en="Long Distance Photobox" data-id="Long Distance Photobox">Long Distance Photobox</a>
                 <a href="resend" data-en="Resend Softcopy" data-id="Resend Softcopy">Resend Softcopy</a>
                 <a href="kontak" data-en="Contact" data-id="Kontak">Kontak</a>
             </nav>
@@ -311,11 +380,34 @@
         </div>
     </header>
 
-    <section class="hero-banner-section" id="heroBannerBg">
-        <div class="hero-banner-content">
-            <h1 id="heroTitle" data-en="PRINT ON THE SPOT AND TAKE IT HOME" data-id="LANGSUNG CETAK DAN BAWA PULANG">LANGSUNG CETAK DAN BAWA PULANG</h1>
-            <p id="heroSub" data-en="Trendy Photobox Studio." data-id="Photobox &amp; Self-Photo Studio kekinian.">Photobox &amp; Self-Photo Studio kekinian.</p>
-            <a href="lokasi" class="btn-hero-action" data-en="Check our locations!" data-id="Cek Lokasi Kami!">Cek Lokasi Kami!</a>
+    <section class="ldr-hero">
+        <div class="ldr-hero-inner">
+            <div class="ldr-hero-text">
+                <span class="ldr-pill" data-en="Oh Snap's online photobox" data-id="Photobox online-nya Oh Snap">Photobox online-nya Oh Snap</span>
+                <h1>
+                    <span data-en="Far from sight," data-id="Jauh di mata,">Jauh di mata,</span>
+                    <span class="ldr-accent" data-en="still in one frame." data-id="tetap satu frame.">tetap satu frame.</span>
+                </h1>
+                <p class="ldr-lead" data-en="Long distance is no excuse to skip the photo. Snap from wherever you are and it automatically joins into one frame. Decorate it your way, save it for free, or print it and pick it up at an Oh Snap booth." data-id="LDR bukan alasan buat nggak foto bareng. Cekrek dari tempat masing-masing, auto nyatu di satu frame. Hias sesuka hati, save gratis, atau cetak terus ambil di booth Oh Snap.">LDR bukan alasan buat nggak foto bareng. Cekrek dari tempat masing-masing, auto nyatu di satu frame. Hias sesuka hati, save gratis, atau cetak terus ambil di booth Oh Snap.</p>
+                <a href="long-distance-photobox" class="ldr-btn ldr-btn-primary" data-en="Try It Now" data-id="Coba Sekarang">Coba Sekarang</a>
+                <ul class="ldr-perks">
+                    <li data-en="No install needed" data-id="Nggak perlu install">Nggak perlu install</li>
+                    <li data-en="Safe on phone &amp; laptop" data-id="Aman di HP &amp; laptop">Aman di HP &amp; laptop</li>
+                    <li data-en="Free download" data-id="Download gratis">Download gratis</li>
+                </ul>
+            </div>
+            <div class="ldr-visual">
+                <div class="ldr-card" aria-hidden="true">
+                    <span class="ldr-card-tag" data-en="Online Photobox" data-id="Photobox Online">Photobox Online</span>
+                    <div class="ldr-strips">
+                        <div class="ldr-strip ldr-strip-left"><i class="ldr-slot ldr-c1"></i><i class="ldr-slot ldr-c2"></i><i class="ldr-slot ldr-c3"></i><i class="ldr-slot ldr-c4"></i></div>
+                        <div class="ldr-polaroid"><i class="ldr-photo"></i><small>Long Distance Photobox by Oh Snap</small></div>
+                        <div class="ldr-strip ldr-strip-right"><i class="ldr-slot ldr-c1"></i><i class="ldr-slot ldr-c2"></i><i class="ldr-slot ldr-c3"></i><i class="ldr-slot ldr-c4"></i></div>
+                    </div>
+                    <span class="ldr-card-badge" data-en="FREE" data-id="GRATIS">GRATIS</span>
+                </div>
+                <a href="lokasi" class="ldr-btn ldr-btn-secondary" data-en="Check Our Locations" data-id="Cek Lokasi Kami">Cek Lokasi Kami</a>
+            </div>
         </div>
     </section>
 
@@ -582,19 +674,6 @@
                 document.documentElement.style.setProperty('--footer-bg', cms.colors.footer || '#18171d');
             }
             if (cms.banners) {
-                if (cms.banners.home) {
-                    const b = cms.banners.home;
-                    document.getElementById('heroTitle').innerHTML = OhSnapCloud.safeTitleHtml(currentLang === 'en' ? (b.titleEn || b.titleId || '') : (b.titleId || ''));
-                    document.getElementById('heroSub').textContent = currentLang === 'en' ? (b.subEn || b.subId || '') : (b.subId || '');
-                    if (b.imgUrl && b.imgUrl.trim() !== '' && b.imgUrl !== 'images/hero-banner.jpg') {
-                        const targetBg = `url("${OhSnapCloud.safeUrl(b.imgUrl, '')}")`;
-                        if (document.getElementById('heroBannerBg').style.backgroundImage !== targetBg) {
-                            document.getElementById('heroBannerBg').style.backgroundImage = targetBg;
-                        }
-                    } else {
-                        document.getElementById('heroBannerBg').style.backgroundImage = 'none';
-                    }
-                }
                 if (cms.banners.about) {
                     const ab = cms.banners.about;
                     const aboutTitleEl = document.getElementById('aboutTitle');
