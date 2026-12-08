@@ -148,25 +148,102 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
         }
-        /* HALAMAN LONG DISTANCE PHOTOBOX */
-        .ldr-page {
-            min-height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center;
-            background-color: #fff7fb;
-            background-image:
-                linear-gradient(rgba(43, 76, 126, 0.07) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(43, 76, 126, 0.07) 1px, transparent 1px);
-            background-size: 28px 28px;
+        /* HALAMAN LONG DISTANCE PHOTOBOX - gaya minimalis khas Oh Snap (selaras dengan hero beranda) */
+        .osh-hero { background: linear-gradient(180deg, var(--bg-main, #fff0f5) 0%, #ffffff 100%); }
+        .osh-hero-inner {
+            max-width: 1250px; margin: 0 auto; padding: 70px min(5%, 96px) 80px;
+            display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center;
         }
-        .ldr-page + footer { margin-top: 0; }
-        .ldr-page-inner { padding: 70px min(5%, 96px); }
-        .ldr-page h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; color: var(--secondary); margin: 6px 0 14px; line-height: 1.1; }
-        .ldr-page p { font-size: 1.1rem; color: #4b5563; }
-        .ldr-pill {
+        .osh-pill {
             display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--secondary);
-            border: 2px solid #18171d; border-radius: 50px; padding: 6px 16px; font-size: 0.85rem; font-weight: 700;
-            box-shadow: 3px 3px 0 #18171d; margin-bottom: 18px;
+            border: 1px solid rgba(43, 76, 126, 0.14); border-radius: 50px; padding: 7px 16px; font-size: 0.85rem; font-weight: 700;
+            box-shadow: 0 4px 14px rgba(43, 76, 126, 0.08); margin-bottom: 22px;
         }
-        .ldr-pill::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+        .osh-pill::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+        .osh-hero h1 {
+            font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.15; font-weight: 800;
+            color: var(--secondary); letter-spacing: -0.5px; margin-bottom: 18px;
+        }
+        .osh-hero h1 .osh-accent { display: block; color: var(--primary); }
+        .osh-lead { font-size: 1.02rem; color: #5b6472; line-height: 1.75; max-width: 500px; margin-bottom: 30px; }
+        .osh-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 32px; }
+        .osh-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
+            border-radius: 50px; padding: 14px 30px; font-size: 1rem; font-weight: 700;
+            transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+        }
+        .osh-btn:hover, .osh-btn:focus-visible { transform: translateY(-2px); }
+        .osh-btn-primary { background: var(--primary); color: #fff; box-shadow: 0 10px 24px rgba(255, 20, 147, 0.28); }
+        .osh-btn-primary:hover { opacity: 0.92; }
+        .osh-btn-secondary { background: #fff; color: var(--secondary); border: 1.5px solid rgba(43, 76, 126, 0.18); }
+        .osh-btn-secondary:hover { background: #f7f8fb; }
+        .osh-perks { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 0; }
+        .osh-perks li { font-size: 0.88rem; font-weight: 600; color: var(--secondary); line-height: 1.3; }
+        .osh-perks li::before { content: '\2713'; color: var(--primary); margin-right: 6px; font-weight: 800; }
+        .osh-visual { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+        .osh-visual-glow {
+            position: absolute; width: 320px; height: 320px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 20, 147, 0.12) 0%, rgba(255, 20, 147, 0) 70%);
+            top: 36%; left: 50%; transform: translate(-50%, -50%); z-index: 0;
+        }
+        .osh-card {
+            position: relative; z-index: 1; width: 100%; max-width: 380px; background: #fff;
+            border-radius: 24px; box-shadow: 0 24px 50px rgba(24, 23, 29, 0.12); padding: 22px 22px 26px;
+        }
+        .osh-card-tag {
+            position: absolute; top: -14px; right: 20px; display: inline-flex; align-items: center; gap: 6px;
+            background: var(--primary); color: #fff; border-radius: 50px; padding: 6px 16px; font-size: 0.82rem;
+            font-weight: 800; box-shadow: 0 8px 18px rgba(255, 20, 147, 0.3);
+        }
+        .osh-card-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+        .osh-card-photo { aspect-ratio: 1 / 1; border-radius: 14px; background: var(--c, #ffe1ee); position: relative; overflow: hidden; }
+        .osh-card-photo::before {
+            content: ''; position: absolute; left: 50%; top: 26%; width: 30%; aspect-ratio: 1; border-radius: 50%;
+            background: rgba(24, 23, 29, 0.14); transform: translateX(-50%);
+        }
+        .osh-card-photo::after {
+            content: ''; position: absolute; left: 50%; bottom: -8%; width: 62%; height: 46%;
+            border-radius: 50% 50% 0 0; background: rgba(24, 23, 29, 0.14); transform: translateX(-50%);
+        }
+        .osh-c1 { --c: #ffe1ee; } .osh-c2 { --c: #e3e9fb; }
+        .osh-card-caption { font-size: 0.82rem; font-weight: 700; color: var(--secondary); text-align: center; }
+
+        /* CARA KERJA */
+        .osh-steps { max-width: 1100px; margin: 0 auto; padding: 10px 5% 70px; }
+        .osh-section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; color: var(--secondary); text-align: center; margin-bottom: 42px; }
+        .osh-section-title span { color: var(--primary); }
+        .osh-steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .osh-step-card { background: #fff; border-radius: 18px; padding: 26px 22px; box-shadow: 0 10px 26px rgba(24,23,29,0.06); }
+        .osh-step-num {
+            width: 34px; height: 34px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 800;
+            display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 0.95rem;
+        }
+        .osh-step-card h3 { font-size: 1.02rem; font-weight: 800; color: var(--secondary); margin-bottom: 8px; }
+        .osh-step-card p { font-size: 0.88rem; color: #5b6472; line-height: 1.6; }
+
+        /* KENAPA PILIH */
+        .osh-features { background: var(--bg-main, #fff0f5); padding: 60px 5%; }
+        .osh-features-inner { max-width: 1100px; margin: 0 auto; }
+        .osh-features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .osh-feature-card { background: #fff; border-radius: 18px; padding: 26px 22px; box-shadow: 0 10px 26px rgba(24,23,29,0.06); }
+        .osh-feature-card h3 { font-size: 1rem; font-weight: 800; color: var(--secondary); margin-bottom: 8px; }
+        .osh-feature-card p { font-size: 0.88rem; color: #5b6472; line-height: 1.6; }
+
+        /* CTA PENUTUP */
+        .osh-cta-band { text-align: center; padding: 70px 5%; }
+        .osh-cta-band h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; color: var(--secondary); margin-bottom: 14px; }
+        .osh-cta-band p { font-size: 1rem; color: #5b6472; margin-bottom: 28px; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+        @media screen and (max-width: 860px) {
+            .osh-hero-inner { grid-template-columns: 1fr; gap: 44px; padding: 44px 5% 56px; text-align: center; }
+            .osh-lead { margin-left: auto; margin-right: auto; }
+            .osh-actions, .osh-perks { justify-content: center; }
+            .osh-btn { width: 100%; max-width: 340px; }
+            .osh-steps-grid, .osh-features-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media screen and (max-width: 560px) {
+            .osh-steps-grid, .osh-features-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -193,12 +270,91 @@
         </div>
     </header>
 
-    <main class="ldr-page">
-        <div class="ldr-page-inner">
-            <span class="ldr-pill" data-en="Oh Snap's online photobox" data-id="Photobox online-nya Oh Snap">Photobox online-nya Oh Snap</span>
-            <h1>Long Distance Photobox</h1>
-            <p data-en="Coming soon." data-id="Segera hadir.">Segera hadir.</p>
-        </div>
+    <main>
+        <section class="osh-hero">
+            <div class="osh-hero-inner">
+                <div class="osh-hero-text">
+                    <span class="osh-pill" data-en="Oh Snap's online photobox" data-id="Photobox online-nya Oh Snap">Photobox online-nya Oh Snap</span>
+                    <h1>
+                        <span data-en="Far from sight," data-id="Jauh di mata,">Jauh di mata,</span>
+                        <span class="osh-accent" data-en="still in one frame." data-id="tetap satu frame.">tetap satu frame.</span>
+                    </h1>
+                    <p class="osh-lead" data-en="Long Distance Photobox is Oh Snap's way for you and your favorite person to take a photo together even when you're in different cities. Open the link, invite them in, and your photos join into one frame automatically in real time &mdash; no app to install." data-id="Long Distance Photobox adalah cara Oh Snap biar kamu dan orang spesialmu tetap bisa foto bareng walau beda kota. Tinggal buka link, ajak dia masuk, dan hasil fotonya otomatis nyatu dalam satu frame secara real-time &mdash; tanpa perlu install aplikasi apa pun.">Long Distance Photobox adalah cara Oh Snap biar kamu dan orang spesialmu tetap bisa foto bareng walau beda kota. Tinggal buka link, ajak dia masuk, dan hasil fotonya otomatis nyatu dalam satu frame secara real-time &mdash; tanpa perlu install aplikasi apa pun.</p>
+                    <div class="osh-actions">
+                        <a href="https://webonline-nine.vercel.app" target="_blank" rel="noopener noreferrer" class="osh-btn osh-btn-primary" data-en="Try It Now" data-id="Coba Sekarang">Coba Sekarang</a>
+                        <a href="lokasi" class="osh-btn osh-btn-secondary" data-en="Check Our Locations" data-id="Cek Lokasi Kami">Cek Lokasi Kami</a>
+                    </div>
+                    <ul class="osh-perks">
+                        <li data-en="No install needed" data-id="Nggak perlu install">Nggak perlu install</li>
+                        <li data-en="Safe on phone &amp; laptop" data-id="Aman di HP &amp; laptop">Aman di HP &amp; laptop</li>
+                        <li data-en="Free download" data-id="Download gratis">Download gratis</li>
+                    </ul>
+                </div>
+                <div class="osh-visual">
+                    <div class="osh-visual-glow" aria-hidden="true"></div>
+                    <div class="osh-card" aria-hidden="true">
+                        <span class="osh-card-tag" data-en="FREE" data-id="GRATIS">GRATIS</span>
+                        <div class="osh-card-photos">
+                            <i class="osh-card-photo osh-c1"></i>
+                            <i class="osh-card-photo osh-c2"></i>
+                        </div>
+                        <span class="osh-card-caption" data-en="Long Distance Photobox by Oh Snap" data-id="Long Distance Photobox by Oh Snap">Long Distance Photobox by Oh Snap</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="osh-steps">
+            <h2 class="osh-section-title" data-en="How It <span>Works</span>" data-id="Cara <span>Mainnya</span>">Cara <span>Mainnya</span></h2>
+            <div class="osh-steps-grid">
+                <div class="osh-step-card">
+                    <div class="osh-step-num">1</div>
+                    <h3 data-en="Open the link" data-id="Buka link-nya">Buka link-nya</h3>
+                    <p data-en="Tap the Try It Now button, no download or sign-up needed." data-id="Pencet tombol Coba Sekarang, nggak perlu download atau daftar ribet.">Pencet tombol Coba Sekarang, nggak perlu download atau daftar ribet.</p>
+                </div>
+                <div class="osh-step-card">
+                    <div class="osh-step-num">2</div>
+                    <h3 data-en="Invite your partner" data-id="Ajak pasanganmu">Ajak pasanganmu</h3>
+                    <p data-en="Share the session code so they can join from their own city." data-id="Share kode sesinya biar dia bisa gabung dari kotanya masing-masing.">Share kode sesinya biar dia bisa gabung dari kotanya masing-masing.</p>
+                </div>
+                <div class="osh-step-card">
+                    <div class="osh-step-num">3</div>
+                    <h3 data-en="Snap together" data-id="Jepret bareng">Jepret bareng</h3>
+                    <p data-en="Both cameras capture at the same time and merge into one frame live." data-id="Kamera kalian berdua jepret bareng dan langsung nyatu di satu frame.">Kamera kalian berdua jepret bareng dan langsung nyatu di satu frame.</p>
+                </div>
+                <div class="osh-step-card">
+                    <div class="osh-step-num">4</div>
+                    <h3 data-en="Save or print" data-id="Simpan atau cetak">Simpan atau cetak</h3>
+                    <p data-en="Download for free, or print it later at any Oh Snap booth." data-id="Download gratis, atau cetak kapan aja di booth Oh Snap terdekat.">Download gratis, atau cetak kapan aja di booth Oh Snap terdekat.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="osh-features">
+            <div class="osh-features-inner">
+                <h2 class="osh-section-title" data-en="Why <span>Long Distance Photobox</span>" data-id="Kenapa Pilih <span>Long Distance Photobox</span>">Kenapa Pilih <span>Long Distance Photobox</span></h2>
+                <div class="osh-features-grid">
+                    <div class="osh-feature-card">
+                        <h3 data-en="100% Free" data-id="100% Gratis">100% Gratis</h3>
+                        <p data-en="No hidden fees to take a photo and download the result." data-id="Nggak ada biaya tersembunyi buat foto dan download hasilnya.">Nggak ada biaya tersembunyi buat foto dan download hasilnya.</p>
+                    </div>
+                    <div class="osh-feature-card">
+                        <h3 data-en="Works Anywhere" data-id="Bisa Dari Mana Aja">Bisa Dari Mana Aja</h3>
+                        <p data-en="As long as you have a phone or laptop and an internet connection." data-id="Asal ada HP atau laptop dan koneksi internet, udah bisa.">Asal ada HP atau laptop dan koneksi internet, udah bisa.</p>
+                    </div>
+                    <div class="osh-feature-card">
+                        <h3 data-en="Printable at Our Booth" data-id="Bisa Dicetak di Booth">Bisa Dicetak di Booth</h3>
+                        <p data-en="Bring your result to any Oh Snap booth to print it on the spot." data-id="Bawa hasilnya ke booth Oh Snap mana aja buat langsung dicetak.">Bawa hasilnya ke booth Oh Snap mana aja buat langsung dicetak.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="osh-cta-band">
+            <h2 data-en="Ready to take a photo with them?" data-id="Udah siap foto bareng dia?">Udah siap foto bareng dia?</h2>
+            <p data-en="No excuses for distance anymore &mdash; start your session now, it's free." data-id="Jarak jauh bukan alasan lagi &mdash; mulai sesi fotomu sekarang, gratis kok.">Jarak jauh bukan alasan lagi &mdash; mulai sesi fotomu sekarang, gratis kok.</p>
+            <a href="https://webonline-nine.vercel.app" target="_blank" rel="noopener noreferrer" class="osh-btn osh-btn-primary" data-en="Try It Now" data-id="Coba Sekarang">Coba Sekarang</a>
+        </section>
     </main>
 
     <footer>
