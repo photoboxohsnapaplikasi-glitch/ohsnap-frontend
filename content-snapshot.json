@@ -73,7 +73,7 @@
       "badge": "HOT PROMO",
       "title": "Gratis Photobox Selamanya",
       "descEn": "Get a free photo booth session forever",
-      "linkUrl": "www.tiktok.com/@ohsnap_photobox",
+      "linkUrl": "https://www.tiktok.com/@ohsnap_photobox/photo/7715033913030200584?is_from_webapp=1&sender_device=pc",
       "titleEn": "Free Photo Booth Forever"
     },
     {
@@ -83,7 +83,7 @@
       "badge": "BEST DEAL",
       "title": "Wednesdeal",
       "descEn": "Turn special moments into a frame with your favorite people",
-      "linkUrl": "www.tiktok.com/@ohsnap_photobox",
+      "linkUrl": "https://www.tiktok.com/@ohsnap_photobox/photo/7716140708171762951?is_from_webapp=1&sender_device=pc",
       "titleEn": "Custom Birtday Frame"
     },
     {
@@ -93,7 +93,7 @@
       "badge": "LIMITED",
       "title": "Wednesdeal",
       "descEn": "Every Wednesday, bring your friends to take photos",
-      "linkUrl": "www.tiktok.com/@ohsnap_photobox",
+      "linkUrl": "https://www.tiktok.com/@ohsnap_photobox/photo/7716140708171762951?is_from_webapp=1&sender_device=pc",
       "titleEn": "Wednesdeal"
     }
   ],
@@ -117,12 +117,12 @@
   },
   "videos": [
     {
-      "url": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/video/1795847351843-f8oc62qv.mp4",
+      "url": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/video/1797049054932-cy23owo2.mp4",
       "_uid": "cd9c1382-9522-4c9a-beda-cc6883eecbf3",
-      "thumb": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1795847355474-rtifd5xx.webp",
+      "thumb": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1797049467055-kvm8qe0q.webp",
       "title": "Video 1",
       "linkUrl": "https://www.tiktok.com/@ohsnap_photobox",
-      "fileName": "lv_0_20260824105111 (1).mp4"
+      "fileName": "lv_0_20261129150448.mp4"
     },
     {
       "url": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/video/1795847358747-488hthw7.mp4",
@@ -133,20 +133,20 @@
       "fileName": "lv_0_20260926115239 (1).mp4"
     },
     {
-      "url": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/video/1795847365656-cfpk1a78.mp4",
+      "url": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/video/1797049062014-u39dlnyv.mp4",
       "_uid": "961bebc0-9d0f-4cc1-862d-e8b47ca6c474",
-      "thumb": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1795847367764-3lcdrc9u.webp",
+      "thumb": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1797049516101-819uao1y.webp",
       "title": "Video 3",
       "linkUrl": "https://www.tiktok.com/@ohsnap_photobox",
-      "fileName": "lv_0_20260924112514 (1).mp4"
+      "fileName": "lv_0_20261204151950.mp4"
     },
     {
-      "url": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/video/1795847370061-o2vhhkod.mp4",
+      "url": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/video/1797049068292-xo3z8trr.mp4",
       "_uid": "f5c1c44f-cf21-4c8d-8e5c-ea8b5f4cd564",
-      "thumb": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1795847371606-1d21qovt.webp",
+      "thumb": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1797049521383-vlhiafye.webp",
       "title": "Video 4",
       "linkUrl": "https://www.tiktok.com/@ohsnap_photobox",
-      "fileName": "lv_0_20261007153539 (1).mp4"
+      "fileName": "lv_0_20261208144535.mp4"
     }
   ],
   "banners": {
@@ -235,7 +235,7 @@
       "titleEn": "Pink Curtain"
     },
     {
-      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1796273578480-pymoe00d.webp",
+      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1797049739112-dgykh9cp.webp",
       "_uid": "5f4677b7-b938-401d-b844-816006266bf7",
       "desc": "Latar tirai merah marun yang elegan untuk hasil foto klasik dan berkelas.",
       "title": "Maroon Curtain",
@@ -249,6 +249,14 @@
       "title": "Polka dot Curtain",
       "descEn": "Bring a fun, cheerful retro vibe to your photos with a cute polka-dot curtain.",
       "titleEn": "Polka dot Curtain"
+    },
+    {
+      "img": "https://kbkayevpbeijuuufnrgt.supabase.co/storage/v1/object/public/ohsnap-media/img/1797049181719-tb7z5kya.webp",
+      "_uid": "3809aa2b-1456-4260-b2ce-edcc5c2e699f",
+      "desc": "Latar tirai putih bersih dan timeless untuk hasil foto yang bright, airy, dan estetik.",
+      "title": "White Curtain",
+      "descEn": "A clean, timeless white curtain backdrop for bright, airy, and aesthetic shots.",
+      "titleEn": "White Curtain"
     }
   ],
   "services": [
@@ -322,5 +330,5 @@
       "mapUrl": "https://maps.google.com/?q=OH+SNAP+Photobox+Yogya+Pemalang"
     }
   ],
-  "lastUpdated": 1796280721362
+  "lastUpdated": 1797049739837
 }
