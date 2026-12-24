@@ -236,6 +236,7 @@
             *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
         }
     </style>
+    <link rel="stylesheet" href="/ui.css?v=1">
 </head>
 <body>
     <header>
@@ -246,7 +247,7 @@
         <button class="menu-toggle" id="menuToggle" aria-label="Menu Navigasi"><span></span><span></span><span></span></button>
         <div class="nav-container" id="navContainer">
             <nav class="nav-menu">
-                <a href="./" data-en="Home" data-id="Halaman">Halaman</a>
+                <a href="./" data-en="Home" data-id="Beranda">Beranda</a>
                 <a href="layanan" class="active" data-en="Services" data-id="Layanan">Layanan</a>
                 <a href="frame" data-en="Frame" data-id="Frame">Frame</a>
                 <a href="lokasi" data-en="Locations" data-id="Lokasi">Lokasi</a>
@@ -341,7 +342,7 @@
 
     <script>(function(){try{if(localStorage.getItem('siteLang')==='en'){var e=document.getElementById('btnEN'),i=document.getElementById('btnID');if(e)e.classList.add('active');if(i)i.classList.remove('active');document.querySelectorAll('[data-en]').forEach(function(el){var t=el.getAttribute('data-en');if(t!==null)el.innerHTML=t;});}}catch(x){}document.documentElement.classList.remove('lang-en-init');})();</script>
     <script src="cms-cloud.js"></script>
-    <script src="shared.js"></script>
+    <script src="shared.js?v=ui1"></script>
     <script>
         let currentLang = 'id';
         try { currentLang = localStorage.getItem('siteLang') || 'id'; } catch (e) {}

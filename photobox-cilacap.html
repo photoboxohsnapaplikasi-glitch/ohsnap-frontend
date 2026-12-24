@@ -229,6 +229,7 @@
         @media (max-width: 900px) { .branch-main { grid-template-columns: 1fr; } .price-grid { grid-template-columns: 1fr; } .step-grid { grid-template-columns: 1fr 1fr; } }
         @media (max-width: 520px) { .step-grid, .branch-actions { grid-template-columns: 1fr; } .branch-card { padding: 22px; } }
     </style>
+    <link rel="stylesheet" href="/ui.css?v=1">
 </head>
 <body>
     <header>
@@ -239,7 +240,7 @@
         <button class="menu-toggle" id="menuToggle" aria-label="Menu Navigasi"><span></span><span></span><span></span></button>
         <div class="nav-container" id="navContainer">
             <nav class="nav-menu">
-                <a href="./" data-en="Home" data-id="Halaman">Halaman</a>
+                <a href="./" data-en="Home" data-id="Beranda">Beranda</a>
                 <a href="layanan" data-en="Services" data-id="Layanan">Layanan</a>
                 <a href="frame" data-en="Frame" data-id="Frame">Frame</a>
                 <a href="lokasi" class="active" data-en="Locations" data-id="Lokasi">Lokasi</a>
@@ -377,7 +378,7 @@
 
     <script>(function(){try{if(localStorage.getItem('siteLang')==='en'){var e=document.getElementById('btnEN'),i=document.getElementById('btnID');if(e)e.classList.add('active');if(i)i.classList.remove('active');document.querySelectorAll('[data-en]').forEach(function(el){var t=el.getAttribute('data-en');if(t!==null)el.innerHTML=t;});}}catch(x){}document.documentElement.classList.remove('lang-en-init');})();</script>
     <script src="cms-cloud.js"></script>
-    <script src="shared.js"></script>
+    <script src="shared.js?v=ui1"></script>
     <script>
         const BRANCH_KEY = 'Plaza Cilacap';
         let currentLang = 'id';

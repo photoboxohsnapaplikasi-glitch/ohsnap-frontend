@@ -374,17 +374,35 @@
     if (btn && nav && !btn.dataset.ohsnapBound) {
       btn.dataset.ohsnapBound = '1';
       btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-controls', 'navContainer');
+      const setMenu = (open) => {
+        nav.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('menu-open', open);
+      };
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const isOpen = nav.classList.toggle('active');
-        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        setMenu(!nav.classList.contains('active'));
       });
       document.addEventListener('click', (e) => {
-        if (nav.classList.contains('active') && !nav.contains(e.target) && !btn.contains(e.target)) {
-          nav.classList.remove('active');
-          btn.setAttribute('aria-expanded', 'false');
-        }
+        if (nav.classList.contains('active') && !nav.contains(e.target) && !btn.contains(e.target)) setMenu(false);
       });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('active')) { setMenu(false); btn.focus(); }
+      });
+      window.matchMedia('(min-width: 1181px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
+
+      const header = document.querySelector('header');
+      const main = header && header.nextElementSibling;
+      if (main) {
+        if (!main.id) main.id = 'konten';
+        main.tabIndex = -1;
+        const skip = document.createElement('a');
+        skip.className = 'skip-link';
+        skip.href = '#' + main.id;
+        skip.textContent = document.documentElement.lang === 'en' ? 'Skip to content' : 'Lewati ke konten';
+        document.body.prepend(skip);
+      }
     }
 
     // Aksesibilitas keyboard (Enter / Space) untuk kartu peta footer
