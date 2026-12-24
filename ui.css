@@ -1,0 +1,35 @@
+/* Perbaikan UI/UX bersama. Dimuat setelah <style> halaman. */
+.skip-link{position:fixed;left:12px;top:-80px;z-index:2000;background:#fff;color:var(--secondary,#2b4c7e);padding:12px 16px;border-radius:10px;font-weight:700}
+.skip-link:focus{top:12px}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+
+/* Target sentuh */
+.menu-toggle{min-width:44px;min-height:44px;padding:11px 8px}
+.menu-toggle span{transition:transform .2s,opacity .2s}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.lang-btn{min-height:38px;min-width:44px}
+.footer-social-circle{width:44px;height:44px}
+.footer-left a{display:inline-block;padding:2px 0}
+
+/* Menu geser (HP & tablet) */
+@media (max-width:1180px){
+  .nav-container{visibility:hidden;height:100dvh!important;overflow-y:auto;overscroll-behavior:contain;transition:left .3s,visibility .3s!important}
+  .nav-container.active{visibility:visible;box-shadow:0 0 0 100vmax rgba(20,10,30,.5)!important}
+  .menu-toggle[aria-expanded="true"]{position:relative}
+  body.menu-open{overflow:hidden}
+}
+
+/* Form Resend Softcopy */
+.form-group input,.form-group select{min-height:48px;font-size:1rem;color:#1f2937}
+.form-group input:user-invalid,.form-group select:user-invalid{border-color:#dc2626}
+.field-hint{font-size:.82rem;color:#5b6472;margin-top:6px}
+.upload-box input[type="file"]{color:#5b6472;font-size:.9rem}
+.upload-box input[type="file"]::file-selector-button{display:block;width:100%;min-height:48px;margin-bottom:8px;border:1px solid var(--primary,#ff1493);border-radius:12px;background:#fff;color:#c2106f;font-weight:700;cursor:pointer}
+.btn-remove-photo{width:36px;height:36px;top:-12px;right:-12px}
+.btn-submit{min-height:52px}
+.btn-submit:disabled{opacity:.6;cursor:wait;transform:none}
+body.menu-open .logo-container{visibility:hidden}
+.upload-box input[type="file"]{border:0;background:transparent;padding:0;box-shadow:none}
