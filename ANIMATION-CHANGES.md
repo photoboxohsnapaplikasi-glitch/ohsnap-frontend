@@ -10,3 +10,5 @@
 - Menjaga tampilan diam untuk pengaturan reduced motion.
 
 Ilustrasi foto dibuat dengan CSS tanpa menambah dependensi atau foto eksternal.
+
+- Memperbaiki jalur kereta: posisi dianimasikan relatif terhadap lebar rel, bukan lebar kereta.
