@@ -153,7 +153,7 @@
             border: 1px solid rgba(255,255,255,.9); box-shadow: inset 0 0 34px rgba(255,255,255,.7);
         }
         .osh-scene-board::before { content:''; position:absolute; inset:12% 9%; border-radius:50%; border:1px solid rgba(255,255,255,.45); box-shadow:0 0 0 18px rgba(255,255,255,.12),0 0 0 38px rgba(255,255,255,.08); }
-        .osh-scene-cities { position:absolute; z-index:5; top:7%; left:0; right:0; display:flex; align-items:center; }
+        .osh-scene-cities { position:absolute; z-index:5; top:calc(11% + 21.5px); left:0; right:0; transform:translateY(-50%); display:flex; align-items:center; }
         .osh-city-pill { position:absolute; display:flex; flex-direction:column; gap:1px; width:var(--city-pill-width); min-width:0; font-size:.76rem; font-weight:800; line-height:1.1; color:var(--secondary); background:rgba(255,255,255,.76); border:1px solid rgba(255,255,255,.9); border-radius:12px; padding:8px 10px; box-shadow:0 4px 12px rgba(126,54,92,.08); }
         .osh-city-pill:first-child { left:calc(var(--track-inset) - var(--city-pill-width)); }
         .osh-city-pill:last-child { right:calc(var(--track-inset) - var(--city-pill-width)); }
@@ -461,7 +461,7 @@
                         <style>
                         .osh-scene-board{height:auto;aspect-ratio:1/1.02;background:radial-gradient(ellipse at 48% 54%,#fff1f6,#ffdeeb 55%,#f5bfd3);border-radius:28px}
                         .osh-scene-board:before{inset:0;border:0;border-radius:0;box-shadow:none;background:radial-gradient(#b84e7b45 1px,transparent 1.5px) 0 0/15px 15px;mask-image:linear-gradient(135deg,#0007,transparent 52%,#0007)}
-                        .osh-scene-board .osh-scene-cities{top:7%;left:0;right:0}.osh-scene-board .osh-city-pill{width:var(--city-pill-width);min-width:0;font-size:.92rem;color:#31202b;padding:6px 10px}.osh-scene-board .osh-city-pill small{font-size:.8rem}
+                        .osh-scene-board .osh-scene-cities{top:calc(11% + 21.5px);transform:translateY(-50%);left:0;right:0}.osh-scene-board .osh-city-pill{width:var(--city-pill-width);min-width:0;font-size:.92rem;color:#31202b;padding:6px 10px}.osh-scene-board .osh-city-pill small{font-size:.8rem}
                         .osh-scene-board .osh-distance{top:3%;font-size:.8rem}.osh-scene-board .osh-track{top:11%;left:var(--track-inset);right:var(--track-inset);height:38px;z-index:5}.osh-scene-board .osh-track-line{top:17px;height:9px;border:1px solid #976078;background:repeating-linear-gradient(90deg,#976078 0 2px,transparent 2px 7px)}
                         .osh-scene-board .osh-train{--train-width:82px;top:-5px;width:var(--train-width);height:32px;background:url('images/hero-train.svg') center/contain no-repeat;animation:oshSourceTrain 5.8s ease-in-out infinite}@keyframes oshSourceTrain{0%,8%,100%{left:0}50%{left:calc(100% - var(--train-width))}}.osh-scene-board .osh-train:before,.osh-scene-board .osh-train:after{display:none}
                         .osh-scene-board .osh-camera{top:25%;width:58%;height:25%;border:1px solid #b25780;background:linear-gradient(#ffe1ee 0 27%,#efa6c6 27% 79%,#6e2d4f 79%);box-shadow:inset 0 -4px #38122766,0 11px 17px #6731474d}.osh-scene-board .osh-camera:before{top:-5px;left:auto;right:8%;width:24px;height:5px;background:#a12453}
