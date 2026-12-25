@@ -206,6 +206,29 @@
         }
         .osh-c1 { --c: #ffe1ee; } .osh-c2 { --c: #e3e9fb; }
         .osh-card-caption { font-size: 0.82rem; font-weight: 700; color: var(--secondary); text-align: center; }
+        .osh-card-scene { margin-bottom: 22px; }
+        .osh-scene-cities { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .osh-city-pill { font-size: 0.78rem; font-weight: 700; color: var(--secondary); background: #fff; border: 1px solid rgba(43, 76, 126, 0.14); border-radius: 50px; padding: 5px 12px; box-shadow: 0 2px 8px rgba(43, 76, 126, 0.08); }
+        .osh-track { position: relative; height: 30px; margin-bottom: 10px; }
+        .osh-track-line { position: absolute; top: 50%; left: 2px; right: 2px; height: 3px; transform: translateY(-50%); border-radius: 2px; background-image: repeating-linear-gradient(90deg, rgba(43, 76, 126, 0.3) 0 7px, transparent 7px 14px); }
+        .osh-train { position: absolute; top: 50%; width: 30px; height: 18px; transform: translate(-50%, -62%); background: var(--primary); border-radius: 6px 9px 3px 3px; box-shadow: 0 2px 6px rgba(255, 20, 147, 0.35); animation: oshTrainMove 3.2s linear infinite; }
+        .osh-train::before { content: ''; position: absolute; left: 3px; top: -6px; width: 8px; height: 7px; background: var(--secondary); border-radius: 2px 2px 0 0; }
+        .osh-train::after { content: ''; position: absolute; left: 4px; bottom: -5px; width: 6px; height: 6px; border-radius: 50%; background: var(--secondary); box-shadow: 14px 0 0 var(--secondary); }
+        @keyframes oshTrainMove { 0% { left: 0%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+        .osh-printer { position: relative; width: 84px; height: 50px; margin: 0 auto; }
+        .osh-printer-body { width: 100%; height: 34px; background: var(--secondary); border-radius: 10px 10px 4px 4px; position: relative; z-index: 2; }
+        .osh-printer-body::before { content: ''; position: absolute; left: 50%; top: 10px; width: 40%; height: 8px; background: rgba(255, 255, 255, 0.18); border-radius: 3px; transform: translateX(-50%); }
+        .osh-printer-slot { position: absolute; left: 50%; top: 30px; width: 56px; height: 6px; background: #18171d; border-radius: 3px; transform: translateX(-50%); z-index: 3; }
+        .osh-photo-strip { position: absolute; left: 50%; top: 33px; width: auto; padding: 4px; background: #fff; border: 2px solid #fbcfe8; border-radius: 4px; display: flex; flex-direction: row; gap: 3px; transform: translate(-50%, -14px); opacity: 0; z-index: 1; animation: oshPhotoPrint 3.2s ease-in-out infinite; }
+        .osh-photo-strip span { display: block; width: 18px; height: 18px; border-radius: 3px; background: var(--c, #ffe1ee); }
+        .osh-photo-strip span:nth-child(1) { --c: #ffe1ee; }
+        .osh-photo-strip span:nth-child(2) { --c: #e3e9fb; }
+        @keyframes oshPhotoPrint { 0%, 10% { transform: translate(-50%, -14px); opacity: 0; } 25% { opacity: 1; } 70% { transform: translate(-50%, 18px); opacity: 1; } 90%, 100% { transform: translate(-50%, 24px); opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) {
+            .osh-train, .osh-photo-strip { animation: none; }
+            .osh-train { left: 50%; opacity: 1; }
+            .osh-photo-strip { transform: translate(-50%, 20px); opacity: 1; }
+        }
 
         /* CARA KERJA */
         .osh-steps { max-width: 1100px; margin: 0 auto; padding: 10px 5% 70px; }
@@ -259,6 +282,14 @@
             .osh-card-tag { top: -10px; right: 12px; padding: 4px 11px; font-size: 0.7rem; }
             .osh-card-photos { gap: 6px; margin-bottom: 8px; }
             .osh-card-caption { font-size: 0.68rem; }
+            .osh-scene-cities { margin-bottom: 5px; }
+            .osh-city-pill { font-size: 0.66rem; padding: 4px 9px; }
+            .osh-track { height: 22px; margin-bottom: 6px; }
+            .osh-train { width: 22px; height: 13px; }
+            .osh-printer { width: 64px; height: 38px; }
+            .osh-printer-body { height: 26px; }
+            .osh-printer-slot { top: 22px; width: 42px; }
+            .osh-photo-strip { top: 25px; width: 38px; padding: 3px; }
         }
     </style>
 </head>
@@ -310,9 +341,20 @@
                     <div class="osh-visual-glow" aria-hidden="true"></div>
                     <div class="osh-card" aria-hidden="true">
                         <span class="osh-card-tag" data-en="FREE" data-id="GRATIS">GRATIS</span>
-                        <div class="osh-card-photos">
-                            <i class="osh-card-photo osh-c1"></i>
-                            <i class="osh-card-photo osh-c2"></i>
+                        <div class="osh-card-scene">
+                            <div class="osh-scene-cities">
+                                <span class="osh-city-pill" data-en="You" data-id="Kamu">Kamu</span>
+                                <span class="osh-city-pill" data-en="Them" data-id="Doi">Doi</span>
+                            </div>
+                            <div class="osh-track">
+                                <div class="osh-track-line"></div>
+                                <div class="osh-train"></div>
+                            </div>
+                            <div class="osh-printer">
+                                <div class="osh-printer-body"></div>
+                                <div class="osh-printer-slot"></div>
+                                <div class="osh-photo-strip"><span></span><span></span></div>
+                            </div>
                         </div>
                         <span class="osh-card-caption" data-en="Long Distance Photobox by Oh Snap" data-id="Long Distance Photobox by Oh Snap">Long Distance Photobox by Oh Snap</span>
                     </div>
