@@ -106,6 +106,8 @@
             display: flex; align-items: center; justify-content: center; box-shadow: inset 0 4px 15px rgba(255, 182, 193, 0.1);
         }
         .location-card img { width: 100%; height: 210px; object-fit: cover; background: #fdf2f8; }
+        .location-more-info { display: inline-block; margin-top: 6px; font-size: 0.88rem; font-weight: 700; color: var(--primary); text-decoration: underline; }
+        .location-more-info:hover { opacity: 0.8; }
 
         .location-info { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
         .location-floor { display: inline-block; background: #ffe4e6; color: var(--primary); font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 50px; margin-bottom: 8px; width: fit-content; }
@@ -221,7 +223,6 @@
     </section>
 
     <section class="locations-section">
-        <nav class="branch-links" aria-label="Info per cabang"><h2 data-en="Branch details" data-id="Info lengkap per cabang">Info lengkap per cabang</h2><div><a href="photobox-kediri">Photobox Kediri</a><a href="photobox-cilacap">Photobox Cilacap</a><a href="photobox-majenang">Photobox Majenang</a><a href="photobox-pekalongan">Photobox Pekalongan</a><a href="photobox-pemalang">Photobox Pemalang</a></div></nav>
         <div id="locationsGrid" class="locations-grid"></div>
     </section>
 
@@ -331,12 +332,15 @@
             const locGridEl = document.getElementById('locationsGrid');
             const currentLocSig = JSON.stringify(list);
             const mapBtnLabel = currentLang === 'en' ? '🗺️ Open Google Maps' : '🗺️ Buka Google Maps';
+            const moreInfoLabel = currentLang === 'en' ? 'More info' : 'Info lebih lanjut';
+            const branchSlugs = ['photobox-kediri', 'photobox-cilacap', 'photobox-majenang', 'photobox-pekalongan', 'photobox-pemalang'];
             if (currentLocSig !== lastLocationsGridSig) {
                 lastLocationsGridSig = currentLocSig;
                 locGridEl.innerHTML = list.map((l, idx) => {
                     const resolvedMapUrl = (resolvedBranches[idx] && resolvedBranches[idx].mapUrl)
                         ? resolvedBranches[idx].mapUrl
                         : OhSnapCloud.safeUrl(l.mapUrl, 'https://maps.google.com/?q=' + encodeURIComponent(l.name || ''));
+                    const branchSlug = branchSlugs[idx] || '';
                     return `
                     <div class="location-card">
                         ${OhSnapCloud.safeUrl(l.img, '') ? `<img src="${escHtml(OhSnapCloud.safeUrl(l.img, ''))}" alt="${escHtml(l.name)}" loading="lazy" decoding="async" width="400" height="300" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'empty-landscape-location\\'></div>';">` : `<div class="empty-landscape-location"></div>`}
@@ -345,6 +349,7 @@
                                 <span class="location-floor">${escHtml(l.floor || 'Lantai 1')}</span>
                                 <h3>${escHtml(l.name)}</h3>
                                 <div class="location-hours">🕒 ${escHtml(l.hours || '10.00 - 22.00')}</div>
+                                ${branchSlug ? `<a href="${branchSlug}" class="location-more-info">${moreInfoLabel}</a>` : ''}
                             </div>
                             <a href="${escHtml(resolvedMapUrl)}" target="_blank" rel="noopener noreferrer" class="btn-maps">${mapBtnLabel}</a>
                         </div>
@@ -352,6 +357,7 @@
                 }).join('');
             } else {
                 locGridEl.querySelectorAll('.btn-maps').forEach(a => { a.textContent = mapBtnLabel; });
+                locGridEl.querySelectorAll('.location-more-info').forEach(a => { a.textContent = moreInfoLabel; });
             }
 
             applyOhSnapFooter(cms, currentLang);
