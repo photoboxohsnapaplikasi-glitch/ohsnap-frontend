@@ -106,8 +106,14 @@
             display: flex; align-items: center; justify-content: center; box-shadow: inset 0 4px 15px rgba(255, 182, 193, 0.1);
         }
         .location-card img { width: 100%; height: 210px; object-fit: cover; background: #fdf2f8; }
-        .location-more-info { display: inline-block; margin-top: 6px; font-size: 0.88rem; font-weight: 700; color: var(--primary); text-decoration: underline; }
-        .location-more-info:hover { opacity: 0.8; }
+        .location-more-info {
+            display: inline-flex; align-items: center; gap: 5px; margin-top: 4px;
+            color: #657083; font-size: 0.78rem; font-weight: 600; line-height: 1.4;
+            text-decoration: none; transition: color 0.2s ease;
+        }
+        .location-more-info::after { content: '→'; color: var(--primary); font-size: 0.9rem; transition: transform 0.2s ease; }
+        .location-more-info:hover { color: var(--primary); }
+        .location-more-info:hover::after { transform: translateX(3px); }
 
         .location-info { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
         .location-floor { display: inline-block; background: #ffe4e6; color: var(--primary); font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 50px; margin-bottom: 8px; width: fit-content; }
