@@ -217,6 +217,9 @@
         .osh-city-pill:last-child { right:calc(var(--track-inset) - var(--city-pill-width)); }
         .osh-city-pill small { font-size:.66rem; font-weight:600; opacity:.72; }
         .osh-distance { position:absolute; z-index:6; top:2%; left:50%; transform:translateX(-50%); padding:3px 10px; border-radius:30px; color:#3b3440; background:rgba(255,255,255,.8); font-size:.7rem; font-weight:800; white-space:nowrap; }
+        .osh-city-pill small, .osh-distance { transition: opacity .22s ease; }
+        .osh-city-changing { opacity:0; }
+        @media (prefers-reduced-motion: reduce) { .osh-city-pill small, .osh-distance { transition:none; } }
         .osh-board-badge { position:absolute; z-index:7; top:-14px; right:2.7%; padding:4px 8px; border:1px solid rgba(255,255,255,.9); border-radius:999px; background:rgba(255,255,255,.72); color:#8a3f5d; font-size:.56rem; font-weight:800; line-height:1.2; letter-spacing:.045em; white-space:nowrap; }
         .osh-track { position:absolute; z-index:2; top:11%; left:var(--track-inset); right:var(--track-inset); height:38px; }
         .osh-track-line { position:absolute; inset:17px 0 auto; height:9px; border-top:2px solid #684b60; border-bottom:2px solid #684b60; background:repeating-linear-gradient(90deg,transparent 0 8px,rgba(104,75,96,.48) 8px 10px); }
@@ -369,10 +372,10 @@
                         </style>
                         <div class="osh-scene-board">
                             <span class="osh-board-badge" data-en="FREE VIRTUAL PHOTOBOX" data-id="VIRTUAL PHOTOBOX GRATIS">VIRTUAL PHOTOBOX GRATIS</span>
-                            <span class="osh-distance">≈ 119 km</span>
+                            <span class="osh-distance" data-city-distance>≈ 119 km</span>
                             <div class="osh-scene-cities">
-                                <span class="osh-city-pill"><span data-en="You" data-id="Kamu">Kamu</span><small>Cilacap</small></span>
-                                <span class="osh-city-pill"><span data-en="Them" data-id="Doi">Doi</span><small>Pekalongan</small></span>
+                                <span class="osh-city-pill"><span data-en="You" data-id="Kamu">Kamu</span><small data-city-slot="from">Cilacap</small></span>
+                                <span class="osh-city-pill"><span data-en="Them" data-id="Doi">Doi</span><small data-city-slot="to">Pekalongan</small></span>
                             </div>
                             <div class="osh-track"><div class="osh-track-line"></div><div class="osh-train"></div></div>
                             <div class="osh-camera"><i class="osh-camera-button"></i><i class="osh-lens"></i><i class="osh-camera-mark"></i></div>
@@ -562,5 +565,55 @@
         window.addEventListener('pageshow', (e) => { if (e.persisted) { try { const l = localStorage.getItem('siteLang') || 'id'; if (l !== currentLang) setLanguage(l); } catch (err) {} } });
         syncLatestCMS();
     </script>
+
+    <script>
+        (() => {
+            const board = document.querySelector('.osh-scene-board');
+            if (!board) return;
+            const fromLabel = board.querySelector('[data-city-slot="from"]');
+            const toLabel = board.querySelector('[data-city-slot="to"]');
+            const distanceLabel = board.querySelector('[data-city-distance]');
+            if (!fromLabel || !toLabel || !distanceLabel) return;
+
+            const branches = [
+                { name: 'Majenang', lat: -7.2977, lon: 108.7634 },
+                { name: 'Cilacap', lat: -7.7279, lon: 109.0076 },
+                { name: 'Pekalongan', lat: -6.8898, lon: 109.6753 },
+                { name: 'Kediri', lat: -7.8166, lon: 112.0163 },
+                { name: 'Pemalang', lat: -6.8906, lon: 109.3808 }
+            ];
+            const radians = value => value * Math.PI / 180;
+            const distanceKm = (a, b) => {
+                const dLat = radians(b.lat - a.lat);
+                const dLon = radians(b.lon - a.lon);
+                const h = Math.sin(dLat / 2) ** 2 + Math.cos(radians(a.lat)) * Math.cos(radians(b.lat)) * Math.sin(dLon / 2) ** 2;
+                return Math.round(6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h)));
+            };
+            let previousPair = '';
+            const choosePair = () => {
+                let fromIndex, toIndex, key;
+                do {
+                    fromIndex = Math.floor(Math.random() * branches.length);
+                    toIndex = Math.floor(Math.random() * branches.length);
+                    key = fromIndex + ':' + toIndex;
+                } while (fromIndex === toIndex || key === previousPair);
+                previousPair = key;
+                return [branches[fromIndex], branches[toIndex]];
+            };
+            const update = () => {
+                const [from, to] = choosePair();
+                [fromLabel, toLabel, distanceLabel].forEach(el => el.classList.add('osh-city-changing'));
+                window.setTimeout(() => {
+                    fromLabel.textContent = from.name;
+                    toLabel.textContent = to.name;
+                    distanceLabel.textContent = '≈ ' + distanceKm(from, to) + ' km';
+                    [fromLabel, toLabel, distanceLabel].forEach(el => el.classList.remove('osh-city-changing'));
+                }, 220);
+            };
+            update();
+            window.setInterval(update, 7800);
+        })();
+    </script>
+
 </body>
 </html>
