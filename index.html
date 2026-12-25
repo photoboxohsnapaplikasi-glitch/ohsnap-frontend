@@ -126,7 +126,7 @@
             top: 36%; left: 50%; transform: translate(-50%, -50%); z-index: 0;
         }
         .osh-card {
-            position: relative; z-index: 1; width: 100%; max-width: 530px; background: transparent;
+            position: relative; z-index: 1; width: 100%; max-width: 512px; background: transparent;
             border-radius: 24px; box-shadow: none; padding: 0;
         }
         .osh-card-tag {
@@ -146,9 +146,9 @@
         }
         .osh-c1 { --c: #ffe1ee; } .osh-c2 { --c: #e3e9fb; }
         .osh-card-caption { font-size: 0.82rem; font-weight: 700; color: var(--secondary); text-align: center; }
-        .osh-card-scene { margin: 0 0 20px; }
+        .osh-card-scene { margin: 0; }
         .osh-scene-board {
-            position: relative; height: 355px; overflow: hidden; border-radius: 24px;
+            position: relative; width: 100%; aspect-ratio: 512 / 522; overflow: hidden; border-radius: 24px;
             background: radial-gradient(ellipse at 50% 55%, #fff8fc 0 22%, transparent 67%), linear-gradient(145deg,#ffe0ef,#f8b9d5 52%,#ffdcec);
             border: 1px solid rgba(255,255,255,.9); box-shadow: inset 0 0 34px rgba(255,255,255,.7);
         }
@@ -159,27 +159,27 @@
         .osh-distance { position:absolute; z-index:6; top:2%; left:50%; transform:translateX(-50%); padding:3px 10px; border-radius:30px; color:#3b3440; background:rgba(255,255,255,.8); font-size:.7rem; font-weight:800; white-space:nowrap; }
         .osh-track { position:absolute; z-index:2; top:15%; left:16%; right:16%; height:28px; }
         .osh-track-line { position:absolute; inset:12px 0 auto; height:5px; border-top:2px solid #684b60; border-bottom:2px solid #684b60; background:repeating-linear-gradient(90deg,transparent 0 8px,rgba(104,75,96,.48) 8px 10px); }
-        .osh-train { position:absolute; top:1px; left:0; width:42px; height:22px; animation:oshTrainMove 5.8s ease-in-out infinite; filter:drop-shadow(0 2px 2px #a84b7a55); }
+        .osh-train { position:absolute; top:1px; left:0; width:42px; height:22px; animation:oshTrainMove 3.6s cubic-bezier(.45,0,.55,1) infinite alternate; filter:drop-shadow(0 2px 2px #a84b7a55); will-change:transform; }
         .osh-train::before { content:' '; position:absolute; left:2px; top:2px; width:26px; height:12px; border-radius:4px 5px 2px 2px; background:var(--primary); box-shadow:12px -4px 0 -2px #9d2b5e; }
         .osh-train::after { content:' '; position:absolute; left:6px; bottom:0; width:5px; height:5px; border-radius:50%; background:#42293a; box-shadow:16px 0 #42293a,25px 0 #42293a; }
-        @keyframes oshTrainMove { 0%,8%{transform:translateX(0)} 50%{transform:translateX(calc(100% - 42px))} 92%,100%{transform:translateX(0)} }
-        .osh-camera { position:absolute; z-index:4; left:50%; top:26%; width:58%; height:24%; transform:translateX(-50%); border-radius:16px 16px 10px 10px; background:linear-gradient(#fff4fa 0 18%,#ec9fc2 19% 78%,#a74370 79%); border:2px solid rgba(255,255,255,.8); box-shadow:0 14px 22px #76345035; animation:oshCameraPulse 5.8s ease-in-out infinite; }
+        @keyframes oshTrainMove { from{transform:translateX(0)} to{transform:translateX(calc(100% - 42px))} }
+        .osh-camera { position:absolute; z-index:4; left:50%; top:26%; width:58%; height:24%; transform:translateX(-50%); border-radius:16px 16px 10px 10px; background:linear-gradient(#fff4fa 0 18%,#ec9fc2 19% 78%,#a74370 79%); border:2px solid rgba(255,255,255,.8); box-shadow:0 14px 22px #76345035; animation:oshCameraPulse .7s ease-out .3s 1 both; }
         .osh-camera::before { content:''; position:absolute; top:-12px; left:37%; width:26%; height:14px; border-radius:5px 5px 0 0; background:#a74370; }
         .osh-lens { position:absolute; left:50%; top:25px; width:60px; height:60px; transform:translateX(-50%); border-radius:50%; background:radial-gradient(circle,#11131b 0 18%,#555064 20% 28%,#171923 31% 46%,#815b75 49% 57%,#292331 60%); border:5px solid #e8b1cc; box-shadow:0 2px 8px #56243f66; }
         .osh-camera-mark { position:absolute; right:12%; top:30px; width:34px; height:21px; border:2px solid #fff4fa; border-radius:4px; background:repeating-linear-gradient(90deg,#b65a84 0 3px,#f4c1d8 3px 6px); }
         .osh-camera-button { position:absolute; left:12%; top:-7px; width:35px; height:9px; border-radius:5px 5px 0 0; background:#59334a; }
-        .osh-flash { position:absolute; z-index:7; inset:0; opacity:0; pointer-events:none; background:#fff; animation:oshFlash 5.8s ease-in-out infinite; }
+        .osh-flash { position:absolute; z-index:7; inset:0; opacity:0; pointer-events:none; background:#fff; animation:oshFlash .7s ease-out .3s 1 both; }
         .osh-printer-slot { position:absolute; z-index:6; left:50%; top:48%; width:38%; height:9px; transform:translateX(-50%); border-radius:5px; background:#281d27; box-shadow:0 2px 3px #fff8; }
-        .osh-photo-strip { position:absolute; z-index:3; left:50%; top:47%; width:33%; height:38%; padding:8px; transform:translate(-50%,-24px); opacity:0; background:#fff; border:1px solid #f7d7e6; box-shadow:0 8px 18px #76345022; animation:oshPhotoPrint 5.8s ease-in-out infinite; }
+        .osh-photo-strip { position:absolute; z-index:3; left:50%; top:47%; width:33%; height:38%; padding:8px; transform:translate(-50%,-24px); opacity:0; background:#fff; border:1px solid #f7d7e6; box-shadow:0 8px 18px #76345022; animation:oshPhotoPrint 2.2s cubic-bezier(.16,1,.3,1) .35s 1 both; }
         .osh-photo-grid { height:72%; display:grid; grid-template-columns:1fr 1fr; gap:3px; }
         .osh-photo { position:relative; overflow:hidden; background:linear-gradient(145deg,#f2c0d5,#98556f); }
         .osh-photo::before { content:''; position:absolute; left:50%; top:15%; width:29%; aspect-ratio:1; transform:translateX(-50%); border-radius:50%; background:#392c38; box-shadow:0 0 0 3px #f4d5e2; }
         .osh-photo::after { content:''; position:absolute; bottom:-13%; left:50%; width:66%; height:55%; transform:translateX(-50%); border-radius:50% 50% 0 0; background:#392c38; }
         .osh-photo:nth-child(2),.osh-photo:nth-child(3){background:linear-gradient(145deg,#ecc4d4,#a8738b)}
         .osh-photo-caption { display:block; padding-top:5px; text-align:center; color:#6d5361; font-size:6px; font-weight:700; }
-        @keyframes oshPhotoPrint { 0%,12%{transform:translate(-50%,-26px);opacity:0} 22%{opacity:1} 44%,72%{transform:translate(-50%,8px);opacity:1} 84%{transform:translate(-50%,38px);opacity:1} 96%,100%{transform:translate(-50%,48px);opacity:0} }
-        @keyframes oshFlash { 0%,25%,100%{opacity:0} 29%{opacity:.86} 34%{opacity:0} }
-        @keyframes oshCameraPulse { 0%,25%,31%,100%{filter:none} 28%{filter:brightness(1.2)} }
+        @keyframes oshPhotoPrint { 0%{transform:translate(-50%,-26px);opacity:0} 24%{opacity:1} 100%{transform:translate(-50%,12px);opacity:1} }
+        @keyframes oshFlash { 0%,100%{opacity:0} 24%{opacity:.62} 42%{opacity:0} }
+        @keyframes oshCameraPulse { 0%,100%{filter:none} 24%{filter:brightness(1.16)} 48%{filter:none} }
         .osh-card-caption { font-size:.82rem; font-weight:700; color:var(--secondary); text-align:center; display:block; }
         @media (max-width: 600px) { .osh-scene-board { min-height:0; } .osh-camera { height:24%; } .osh-lens { width:48px;height:48px;top:23%; } .osh-track { top:15%; } .osh-printer-slot { top:48%; } .osh-photo-strip { top:47%; } }
         @media (prefers-reduced-motion: reduce) {
