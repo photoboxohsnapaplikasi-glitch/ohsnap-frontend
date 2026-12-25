@@ -1,0 +1,104 @@
+/* The same paper path is anchored to the actual slot on both pages. */
+.osh-printer-slot .osh-print-window {
+    position: absolute;
+    top: 50%;
+    inset-inline: 1.3%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    pointer-events: none;
+    container-type: inline-size;
+    filter: drop-shadow(0 4px 5px rgb(85 28 57 / 17%));
+}
+
+/* Four 5s turns on one timeline. Only a fully retracted sheet can be replaced. */
+.osh-print-sheet {
+    position: absolute;
+    inset: 0;
+    border-radius: 0 0 2px 2px;
+    color: #503143;
+    background: #fff;
+    transform: translate3d(0, calc(-100% - 2px), 0);
+    animation: oshPrintLoop 20s linear infinite;
+}
+.osh-print-pink {
+    animation-delay: 5s;
+    background-color: #fff8fb;
+    background-image: linear-gradient(90deg, #f57da957 50%, transparent 50%),
+                      linear-gradient(#f57da957 50%, transparent 50%);
+    background-size: 8% 6.4%;
+}
+.osh-print-noir {
+    animation-delay: 10s;
+    background: #1c1920;
+    color: #fff;
+}
+.osh-print-blue {
+    animation-delay: 15s;
+    color: #22315f;
+    background-color: #c1dcff;
+    background-image: radial-gradient(circle at 20% 28%, #fff 6%, transparent 7%),
+                      radial-gradient(circle at 70% 58%, #6679c4 4%, transparent 5%),
+                      radial-gradient(circle at 50% 85%, #ff7993 5%, transparent 6%),
+                      radial-gradient(circle at 95% 16%, #ffe7a8 6%, transparent 7%);
+    background-size: 16% 12.8%;
+}
+@keyframes oshPrintLoop {
+    0%, 1.75% {
+        transform: translate3d(0, calc(-100% - 2px), 0);
+        animation-timing-function: cubic-bezier(.18, .04, .64, 1);
+    }
+    7.5%, 21.75% {
+        transform: translate3d(0, 0, 0);
+        animation-timing-function: ease-in-out;
+    }
+    25%, 100% { transform: translate3d(0, calc(-100% - 2px), 0); }
+}
+
+/* Each asset is one complete square contact sheet. The gutters sit on its seams. */
+.osh-print-sheet > img,
+.osh-print-sheet::after {
+    position: absolute;
+    top: 5%;
+    left: 6.25%;
+    width: 87.5%;
+    height: 70%;
+    display: block;
+    object-fit: contain;
+}
+.osh-print-sheet::after {
+    content: "";
+    background: linear-gradient(white, white) center / 1.2% 100% no-repeat,
+                linear-gradient(white, white) center / 100% 1.2% no-repeat;
+}
+.osh-print-sheet > span {
+    position: absolute;
+    top: 87.5%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 5px;
+    font-size: min(4.3cqw, 8px);
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: .045em;
+    white-space: nowrap;
+}
+.osh-print-pink > span, .osh-print-blue > span {
+    padding: .3em .8em;
+    background: rgb(255 255 255 / 90%);
+    border-radius: .45em;
+}
+
+/* With reduced motion, keep the changing photos but avoid moving the paper. */
+@media (prefers-reduced-motion: reduce) {
+    .osh-print-sheet {
+        transform: none;
+        opacity: 0;
+        animation-name: oshPrintFade;
+        animation-duration: 20s !important;
+        animation-iteration-count: infinite !important;
+    }
+    @keyframes oshPrintFade {
+        0%, 27%, 100% { opacity: 0; }
+        2%, 25% { opacity: 1; }
+    }
+}
