@@ -5,7 +5,7 @@
 
   const OHSNAP_DEFAULT_FOOTER = {
     brand: 'OH SNAP! Photobox Group',
-    branches: 'Kediri Mall Lt.5, Plaza Cilacap Lt.3, Laksana Baru Lt.3, Plaza Pekalongan Lt.2, Yogya Pemalang Lt.3',
+    branches: 'Kediri Mall Lt.5, Plaza Cilacap lantai paling atas, Laksana Baru Lt.3, Plaza Pekalongan lantai 1, Yogya Pemalang Lt.3',
     igName: '@ohsnap_photobox',
     igUrl: 'https://www.instagram.com/ohsnap_photobox',
     ttName: '@ohsnap_photobox',
@@ -28,11 +28,11 @@
     },
     {
       match: 'cilacap',
-      name: 'Oh Snap Photobox Plaza Cilacap (Lt.3)',
+      name: 'Oh Snap Photobox Plaza Cilacap (lantai paling atas)',
       lat: -7.7279,
       lng: 109.0076,
       placeId: 'ChIJ71iRM3wTZS4Rrr7EqRI3A84',
-      destQuery: 'Oh Snap Photobox Plaza Cilacap, Jl. Jend. Ahmad Yani No.73, Cilacap'
+      destQuery: 'Oh Snap Photobox Plaza Cilacap, Cilacap'
     },
     {
       match: 'laksana',
@@ -44,11 +44,11 @@
     },
     {
       match: 'pekalongan',
-      name: 'Oh Snap Photobox Pekalongan (Plaza Pekalongan Lt.2)',
+      name: 'Oh Snap Photobox Pekalongan (Plaza Pekalongan lantai 1)',
       lat: -6.8898,
       lng: 109.6753,
       placeId: 'ChIJ46o-mGMlcC4REovLqtjx-_4',
-      destQuery: 'Oh Snap Photobox Pekalongan, Plaza Pekalongan Lt.2, Jl. Nusantara No.5, Pekalongan'
+      destQuery: 'Oh Snap Photobox Pekalongan, Plaza Pekalongan lantai 1, Jl. Nusantara No.5, Pekalongan'
     },
     {
       match: 'pemalang',
@@ -101,9 +101,9 @@
     const data = cmsObj || getActiveCms();
     const rawList = (data && Array.isArray(data.locations) && data.locations.length > 0) ? data.locations : [
       { name: 'Kediri Mall', floor: 'Lantai 5' },
-      { name: 'Plaza Cilacap', floor: 'Lantai 3' },
+      { name: 'Plaza Cilacap', floor: 'Lantai paling atas' },
       { name: 'Laksana Baru', floor: 'Lantai 3' },
-      { name: 'Plaza Pekalongan', floor: 'Lantai 2' },
+      { name: 'Plaza Pekalongan', floor: 'Lantai 1' },
       { name: 'Yogya Pemalang', floor: 'Lantai 3' }
     ];
     return rawList.map(b => {
